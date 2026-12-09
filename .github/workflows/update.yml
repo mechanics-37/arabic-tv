@@ -112,15 +112,14 @@ jobs:
               for ext,opts,url in entries:
                   lines.append(ext); lines.extend(opts); lines.append(url)
               open(path,'w').write('\n'.join(lines)+'\n')
-          write('arabic.m3u', main)
-          write('arabic-geo.m3u', extra)
-          print("live channels:", len(main), "| geo/unverified:", len(extra))
+          write('arabic.m3u', main + extra)
+          print("live channels:", len(main), "| geo/part-time (marked):", len(extra))
           PYEOF2
       - name: Commit if changed
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add arabic.m3u arabic-geo.m3u
+          git add arabic.m3u
           if git diff --cached --quiet; then
             echo "no changes"
           else
