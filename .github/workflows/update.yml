@@ -95,6 +95,7 @@ jobs:
           streams = json.load(open('streams.json'))
           lab = {x['url']:(x.get('labels') or '') for x in streams}
           GEOCDN = re.compile(r'edgenextcdn|hibridcdn', re.I)
+          AJCDN = re.compile(r'getaj\.net|thehlive\.com', re.I)
           def is_sd(ext): return bool(re.search(r'\.sd(@|")', ext) or 'tvg-country="SD"' in ext)
           main=[]; extra=[]
           for i,(ext,opts,url,name) in enumerate(kept):
@@ -104,7 +105,7 @@ jobs:
               if ok:
                   if geo_tag or GEOCDN.search(url): ext += ' [Geo]'
                   main.append((ext,opts,url)); continue
-              if geo_tag or GEOCDN.search(url) or is_sd(ext) or ('[Not 24/7]' in ext):
+              if geo_tag or GEOCDN.search(url) or AJCDN.search(url) or is_sd(ext) or ('[Not 24/7]' in ext):
                   if not ('[Geo' in ext or '[Not 24/7]' in ext): ext += ' [Geo]'
                   extra.append((ext,opts,url))
           def write(path, entries):
